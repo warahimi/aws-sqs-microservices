@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: order-service
+
+  cloud:
+    aws:
+      region:
+        static: ${AWS_REGION:us-east-1}
+
+      sqs:
+        # Do not automatically create missing queues
+        queue-not-found-strategy: FAIL
+
+app:
+  sqs:
+    order-queue: ${SQS_QUEUE_NAME:order-created-queue}
