@@ -1,1 +1,57 @@
-spring.application.name=fulfillment-service
+#server:
+#  port: 8081
+#
+#spring:
+#  application:
+#    name: fulfillment-service
+#
+#  cloud:
+#    aws:
+#      region:
+#        static: ${AWS_REGION:us-west-2}
+#
+#      sqs:
+#        queue-not-found-strategy: FAIL
+#
+#        listener:
+#          # Maximum number of in-flight messages
+#          max-inflight-messages-per-queue: 10
+#
+#          # Maximum messages requested per poll
+#          max-messages-per-poll: 10
+#
+#          # Long-polling timeout
+#          poll-timeout: 10s
+#
+#app:
+#  sqs:
+#    order-queue: ${SQS_QUEUE_NAME:order-created-queue}
+
+server:
+  port: 8081
+
+spring:
+  application:
+    name: fulfillment-service
+
+  cloud:
+    aws:
+      region:
+        static: ${AWS_REGION:us-east-1}
+
+      sqs:
+        queue-not-found-strategy: FAIL
+
+        listener:
+          # Maximum number of in-flight messages per queue
+          max-inflight-messages-per-queue: 10
+
+          # Maximum messages requested per poll
+          max-messages-per-poll: 10
+
+          # Long-polling timeout
+          poll-timeout: 10s
+
+app:
+  sqs:
+    order-queue: ${SQS_QUEUE_NAME:order-created-queue}
